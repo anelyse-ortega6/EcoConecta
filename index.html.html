@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoConecta — Portal de Residentes</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Enlace de salto para accesibilidad mediante teclado -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra superior de selección de segmento / rol -->
+  <header class="top-roles-bar" aria-label="Navegación por tipo de usuario">
+    <nav class="roles-nav">
+      <a href="residentes.html" class="role-tab active" aria-current="page">
+        <span class="role-indicator" aria-hidden="true">●</span> Residente
+      </a>
+      <a href="#rol-coordinador" class="role-tab" title="Vista correspondiente a otro segmento">
+        Coordinador
+      </a>
+      <a href="#rol-centro" class="role-tab" title="Vista correspondiente a otro segmento">
+        Centro de reciclaje
+      </a>
+    </nav>
+  </header>
+
+  <!-- Contenedor principal de escritorio (Sidebar + Área de contenido) -->
+  <div class="app-layout">
+    
+    <!-- Barra lateral izquierda (Identidad y navegación interna) -->
+    <aside class="sidebar" aria-label="Menú lateral de Residentes">
+      <div class="brand-box">
+        <!-- Logotipo EcoConecta basado en el boceto (hoja + iniciales EC) -->
+        <svg class="brand-logo" viewBox="0 0 120 90" role="img" aria-label="Logotipo EcoConecta">
+          <path d="M22 65 C15 35, 42 15, 72 22 C65 45, 48 62, 22 65 Z" fill="#2e7d32" />
+          <path d="M48 68 C55 40, 82 25, 102 35 C95 58, 72 72, 48 68 Z" fill="#1b5e20" />
+          <text x="58" y="54" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="22">EC</text>
+        </svg>
+        <span class="brand-name">EcoConecta</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Secciones de la página">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#clasificacion">Clasificación</a></li>
+          <li><a href="#puntos-reciclaje">Puntos de Reciclaje</a></li>
+          <li><a href="#solicitudes">Solicitudes</a></li>
+          <li><a href="#mi-perfil">Mi Perfil</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Área principal de contenido -->
+    <main id="contenido-principal" class="main-content">
+
+      <!-- =========================================================
+           SECCIÓN 1: INICIO Y ACCESOS RÁPIDOS
+           ========================================================= -->
+      <section id="inicio" class="content-section welcome-section" aria-labelledby="titulo-bienvenida">
+        <div class="welcome-header">
+          <h1 id="titulo-bienvenida">¡Bienvenido a EcoConecta!</h1>
+          <p class="subtitle">Espacio ideal a todas tus consultas de reciclaje</p>
+        </div>
+
+        <div class="quick-access-block">
+          <h2 class="section-label">Accesos Rápidos</h2>
+          <div class="quick-access-row">
+            <div class="quick-cards">
+              <a href="#clasificacion" class="quick-btn">
+                <span class="icon-badge" aria-hidden="true">♻️</span>
+                <span>Clasificar</span>
+              </a>
+              <a href="#puntos-reciclaje" class="quick-btn">
+                <span class="icon-badge" aria-hidden="true">📍</span>
+                <span>Puntos</span>
+              </a>
+              <a href="#solicitudes" class="quick-btn">
+                <span class="icon-badge" aria-hidden="true">📋</span>
+                <span>Solicitudes</span>
+              </a>
+            </div>
+
+            <!-- Botón Chatbot EcoIA ubicado a la derecha según wireframe -->
+            <a href="#chatbot-info" class="chatbot-pill" aria-describedby="nota-chatbot">
+              <span aria-hidden="true">🤖</span>
+              <span>Chatbot EcoIA</span>
+            </a>
+          </div>
+          <p id="nota-chatbot" class="prototype-note">
+            * Nota de interfaz: El asistente interactivo Chatbot EcoIA requiere integración externa no activa en este prototipo estático.
+          </p>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- =========================================================
+           SECCIÓN 2: CLASIFICACIÓN, FILTROS Y RECOMENDACIONES
+           ========================================================= -->
+      <section id="clasificacion" class="content-section" aria-labelledby="titulo-clasificacion">
+        <h2 id="titulo-clasificacion">Clasificación</h2>
+
+        <!-- Buscador y criterios de filtro -->
+        <form class="search-filter-form" action="#clasificacion" method="get" role="search" aria-label="Búsqueda de clasificación de residuos">
+          <div class="search-bar-group">
+            <label for="busqueda-residuo" class="visible-label">Buscar residuo</label>
+            <div class="search-input-wrapper">
+              <input 
+                type="search" 
+                id="busqueda-residuo" 
+                name="q" 
+                placeholder="Buscar aquí (ej. Bolsa, Botella, Cartón)" 
+                value="Bolsa">
+              <button type="submit" class="btn-search" aria-label="Buscar residuo">
+                🔍 Buscar
+              </button>
+            </div>
+          </div>
+
+          <!-- Filtros de búsqueda según wireframe: Nombre | Tipo Material | Ubicación -->
+          <fieldset class="filter-fieldset">
+            <legend class="visible-label">Filtro:</legend>
+            <div class="filter-options">
+              <label class="filter-chip">
+                <input type="radio" name="filtro" value="nombre" checked>
+                <span>Nombre</span>
+              </label>
+              <label class="filter-chip">
+                <input type="radio" name="filtro" value="material">
+                <span>Tipo Material</span>
+              </label>
+              <label class="filter-chip">
+                <input type="radio" name="filtro" value="ubicacion">
+                <span>Ubicación</span>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+
+        <!-- Subsección: Recomendaciones y Detalles desplegables -->
+        <div class="recommendations-area">
+          <h3>Recomendaciones</h3>
+
+          <!-- Componente nativo <details> para mantener ocultos los detalles hasta presionar "Ver detalles" -->
+          <details class="recommendation-disclosure">
+            <summary class="recommendation-card">
+              <div class="rec-info">
+                <h4 class="rec-title">Bolsa</h4>
+                <p class="rec-meta">
+                  <span><strong>Tipo Material:</strong> Plástico</span>
+                  <span class="separator" aria-hidden="true">|</span>
+                  <span>
+                    <strong>Color:</strong> 
+                    <span class="color-tag color-blue">
+                      <span class="color-dot" aria-hidden="true">■</span> Azul (Contenedor Plásticos)
+                    </span>
+                  </span>
+                </p>
+              </div>
+              <span class="btn-details-toggle">
+                <span class="label-closed">Ver detalles ▾</span>
+                <span class="label-open">Ocultar detalles ▴</span>
+              </span>
+            </summary>
+
+            <!-- Contenido desplegable: Subsección "Detalles" del wireframe -->
+            <div class="details-panel" role="region" aria-label="Detalles de clasificación para Bolsa">
+              <h4 class="details-heading">Detalles</h4>
+              <div class="details-grid">
+                <div class="details-col">
+                  <h5>¿Cómo clasificarlas?</h5>
+                  <ul>
+                    <li>Acompaña las bolsas limpias y secas con otro tipo de plásticos flexibles.</li>
+                    <li>Retira restos de alimentos, etiquetas adhesivas o humedad antes de depositarlas.</li>
+                    <li>Compáctalas dentro de una bolsa principal para evitar que se dispersen.</li>
+                  </ul>
+                </div>
+                <div class="details-col nearest-box">
+                  <h5>Punto Más cercano:</h5>
+                  <p class="location-highlight">
+                    <span aria-hidden="true">📍</span>
+                    <strong>Av. Santa Rosa Sct. 1981</strong>
+                  </p>
+                  <p class="location-hours">Horario de recepción: Lunes a Sábado, 08:00 a 18:00.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- =========================================================
+           SECCIÓN 3: PUNTOS DE RECICLAJE
+           ========================================================= -->
+      <section id="puntos-reciclaje" class="content-section" aria-labelledby="titulo-puntos">
+        <h2 id="titulo-puntos">Puntos de Reciclaje</h2>
+
+        <div class="points-layout">
+          <!-- Columna izquierda: Dirección e indicaciones paso a paso -->
+          <div class="route-instructions">
+            <div class="nearest-point-header">
+              <span class="badge-status">✓ Punto Habilitado</span>
+              <h3>Punto más cercano: <span>Av. Brasil, Cll 39.</span></h3>
+            </div>
+
+            <div class="directions-box">
+              <h4>Cómo llegar:</h4>
+              <ol class="steps-list">
+                <li>Camina dos cuadras en dirección norte por la vía principal.</li>
+                <li>Gira a la derecha en la esquina comercial y camina una cuadra.</li>
+                <li>Voltea a la izquierda y ve de frente hasta el módulo verde de recepción.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Representación visual del mapa según wireframe -->
+          <figure class="map-container" aria-label="Mapa esquemático hacia Av. Brasil, Cll 39">
+            <svg class="schematic-map" viewBox="0 0 360 220" role="img" aria-labelledby="map-title map-desc">
+              <title id="map-title">Mapa de ruta hacia Av. Brasil, Cll 39</title>
+              <desc id="map-desc">Esquema urbano mostrando el recorrido desde la ubicación actual hasta el punto de reciclaje en Av. Brasil, Calle 39.</desc>
+              <!-- Fondo de manzanas urbanas -->
+              <rect width="360" height="220" fill="#eef3ee" />
+              <!-- Calles principales -->
+              <path d="M0 60 H360 M0 150 H360 M90 0 V220 M240 0 V220" stroke="#ffffff" stroke-width="14" />
+              <path d="M0 60 H360 M0 150 H360 M90 0 V220 M240 0 V220" stroke="#cbd5cb" stroke-width="1.5" fill="none" />
+              <!-- Ruta sugerida -->
+              <path d="M90 185 V150 H240 V60 H285" stroke="#1b5e20" stroke-width="4" stroke-dasharray="6 4" fill="none" />
+              <!-- Punto de origen -->
+              <circle cx="90" cy="185" r="7" fill="#37474f" />
+              <text x="104" y="190" font-size="11" font-family="system-ui, sans-serif" font-weight="600" fill="#1f2933">Tu ubicación</text>
+              <!-- Punto de destino -->
+              <circle cx="285" cy="60" r="9" fill="#2e7d32" />
+              <circle cx="285" cy="60" r="4" fill="#ffffff" />
+              <rect x="205" y="22" width="142" height="24" rx="4" fill="#1b5e20" />
+              <text x="276" y="38" text-anchor="middle" font-size="11" font-family="system-ui, sans-serif" font-weight="700" fill="#ffffff">Av. Brasil, Cll 39</text>
+            </svg>
+            <figcaption>Vista esquemática de referencia (integración GPS en tiempo real pendiente de servicio externo).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- =========================================================
+           SECCIÓN 4: SOLICITUDES - REGISTRO
+           ========================================================= -->
+      <section id="solicitudes" class="content-section" aria-labelledby="titulo-solicitudes">
+        <h2 id="titulo-solicitudes">Solicitudes - Registro</h2>
+
+        <form class="request-form" action="#confirmacion-solicitud" method="get">
+          <div class="form-grid">
+            <!-- Fila 1: Nombre y Correo -->
+            <div class="form-field">
+              <label for="sol-nombre">Nombre</label>
+              <input 
+                type="text" 
+                id="sol-nombre" 
+                name="nombre" 
+                placeholder="Ingresa aquí" 
+                required>
+            </div>
+
+            <div class="form-field">
+              <label for="sol-correo">Correo</label>
+              <input 
+                type="email" 
+                id="sol-correo" 
+                name="correo" 
+                placeholder="Ingresa tu correo" 
+                required>
+            </div>
+
+            <!-- Fila 2: Campaña y Botón Enviar -->
+            <div class="form-field">
+              <label for="sol-campana">Campaña</label>
+              <select id="sol-campana" name="campana" required>
+                <option value="" disabled selected>Selecciona la campaña</option>
+                <option value="reciclaje-plastico">Recolección de Plásticos — Zona Norte</option>
+                <option value="papel-carton">Acopio Comunitario de Papel y Cartón</option>
+                <option value="raee">Campaña de Residuos Electrónicos (RAEE)</option>
+              </select>
+            </div>
+
+            <div class="form-field form-submit-col">
+              <!-- Navegación por ancla #confirmacion-solicitud para activar el banner de respuesta en CSS puro -->
+              <a href="#confirmacion-solicitud" class="btn-primary-submit" role="button">
+                <span>Enviar</span>
+                <span aria-hidden="true">➤</span>
+              </a>
+            </div>
+          </div>
+        </form>
+
+        <!-- Mensaje de confirmación: oculto por defecto y visible al presionar "Enviar" (:target) -->
+        <div id="confirmacion-solicitud" class="confirmation-banner" role="status" aria-live="polite">
+          <div class="confirmation-content">
+            <span class="confirmation-icon" aria-hidden="true">✓</span>
+            <div>
+              <p class="confirmation-title">Tu solicitud fue enviada</p>
+              <p class="confirmation-subtext">
+                Confirmación visual de interfaz: En este prototipo estático HTML/CSS los datos no se almacenan en un servidor externo.
+              </p>
+            </div>
+          </div>
+          <a href="#solicitudes" class="btn-close-banner" aria-label="Cerrar mensaje de confirmación">Cerrar ✕</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

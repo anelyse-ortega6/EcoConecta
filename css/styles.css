@@ -1,0 +1,696 @@
+/* ==========================================================================
+   ECOCONECTA — HOJA DE ESTILOS (SEGMENTO: RESIDENTES)
+   Enfoque: Desktop-first según wireframe, accesible (WCAG AA >= 4.5:1)
+   ========================================================================== */
+
+:root {
+  /* Paleta cromática ambiental con alto contraste */
+  --color-primary: #1b5e20;        /* Verde bosque profundo (contraste > 7:1 sobre blanco) */
+  --color-primary-hover: #144718;
+  --color-secondary: #2e7d32;      /* Verde medio accesible */
+  --color-accent-bg: #e8f5e9;      /* Verde muy suave para fondos destacados */
+  --color-accent-border: #81c784;
+  
+  --color-bg-page: #f5f7f6;        /* Fondo general neutro cálido */
+  --color-bg-surface: #ffffff;     /* Tarjetas y contenedores */
+  --color-bg-sidebar: #edf2ee;     /* Barra lateral */
+  
+  --color-text-main: #1a241b;      /* Texto principal casi negro */
+  --color-text-muted: #455447;     /* Texto secundario (contraste > 6:1) */
+  --color-border: #c5d1c7;
+  
+  --color-info-blue: #0d47a1;      /* Etiqueta color azul (plásticos) */
+  --color-focus: #005fcc;          /* Indicador de foco de alta visibilidad */
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 6px rgba(26, 36, 27, 0.06);
+}
+
+/* Reset básico y tipografía legible */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-main);
+  line-height: 1.5;
+}
+
+/* Accesibilidad: Enlace de salto e indicadores de foco visibles */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   1. BARRA SUPERIOR DE ROLES (Residente | Coordinador | Centro de reciclaje)
+   ========================================================================== */
+.top-roles-bar {
+  background-color: var(--color-bg-surface);
+  border-bottom: 2px solid var(--color-border);
+  padding: 0 2rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.roles-nav {
+  display: flex;
+  align-items: center;
+}
+
+.role-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.5rem;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-left: 1px solid var(--color-border);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.role-tab:last-child {
+  border-right: 1px solid var(--color-border);
+}
+
+.role-tab:hover {
+  background-color: var(--color-accent-bg);
+  color: var(--color-primary);
+}
+
+/* Estado activo: no depende solo del color (usa borde inferior grueso, negrita e ícono) */
+.role-tab.active {
+  background-color: var(--color-accent-bg);
+  color: var(--color-primary);
+  font-weight: 700;
+  border-bottom: 4px solid var(--color-primary);
+}
+
+/* ==========================================================================
+   2. ESTRUCTURA PRINCIPAL DE ESCRITORIO (Sidebar + Main)
+   ========================================================================== */
+.app-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  max-width: 1360px;
+  margin: 0 auto;
+  min-height: calc(100vh - 52px);
+  background-color: var(--color-bg-surface);
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+}
+
+/* Barra lateral izquierda */
+.sidebar {
+  background-color: var(--color-bg-sidebar);
+  border-right: 2px solid var(--color-border);
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.brand-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand-logo {
+  width: 110px;
+  height: 82px;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+  color: var(--color-text-main);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid transparent;
+}
+
+.sidebar-nav a:hover {
+  background-color: #dce7de;
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+}
+
+/* Área principal */
+.main-content {
+  padding: 2rem 2.75rem 3.5rem;
+}
+
+.content-section {
+  padding: 0.5rem 0;
+}
+
+.content-section h2 {
+  font-size: 1.45rem;
+  color: var(--color-primary);
+  margin: 0 0 1.25rem;
+}
+
+.section-divider {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 2rem 0;
+}
+
+/* ==========================================================================
+   3. SECCIÓN INICIO Y ACCESOS RÁPIDOS
+   ========================================================================== */
+.welcome-header h1 {
+  font-size: 2rem;
+  color: var(--color-primary);
+  margin: 0 0 0.35rem;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  margin: 0 0 1.5rem;
+}
+
+.section-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin: 0 0 0.85rem;
+}
+
+.quick-access-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.quick-cards {
+  display: flex;
+  gap: 1rem;
+}
+
+.quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.35rem;
+  background-color: var(--color-bg-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-btn:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.chatbot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  background-color: var(--color-accent-bg);
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.chatbot-pill:hover {
+  background-color: #d4ecd6;
+}
+
+.prototype-note {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 0.75rem 0 0;
+}
+
+/* ==========================================================================
+   4. SECCIÓN CLASIFICACIÓN, FILTROS Y RECOMENDACIONES DESPLEGABLES
+   ========================================================================== */
+.search-filter-form {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  align-items: end;
+  background-color: var(--color-bg-page);
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+}
+
+.visible-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 0.45rem;
+  color: var(--color-text-main);
+}
+
+.search-input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-input-wrapper input {
+  flex: 1;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-surface);
+}
+
+.btn-search {
+  padding: 0.6rem 1.15rem;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-search:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.filter-fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-chip input {
+  accent-color: var(--color-primary);
+}
+
+.recommendations-area h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.85rem;
+}
+
+/* Tarjeta de recomendación con <details> nativo */
+.recommendation-disclosure {
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.recommendation-card {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 1.5rem;
+  cursor: pointer;
+  background-color: var(--color-bg-surface);
+}
+
+.recommendation-card::-webkit-details-marker {
+  display: none;
+}
+
+.recommendation-card:hover {
+  background-color: #f8fbf8;
+}
+
+.rec-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  color: var(--color-primary);
+}
+
+.rec-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.color-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.color-blue {
+  color: var(--color-info-blue);
+}
+
+.btn-details-toggle {
+  padding: 0.55rem 1.15rem;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Alternancia de texto del botón según estado abierto/cerrado */
+.recommendation-disclosure:not([open]) .label-open {
+  display: none;
+}
+
+.recommendation-disclosure[open] .label-closed {
+  display: none;
+}
+
+/* Panel de Detalles desplegado */
+.details-panel {
+  border-top: 2px solid var(--color-border);
+  background-color: var(--color-accent-bg);
+  padding: 1.35rem 1.5rem;
+}
+
+.details-heading {
+  margin: 0 0 0.85rem;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+}
+
+.details-col h5 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--color-text-main);
+}
+
+.details-col ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.details-col li {
+  margin-bottom: 0.35rem;
+}
+
+.nearest-box {
+  background-color: var(--color-bg-surface);
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-accent-border);
+}
+
+.location-highlight {
+  margin: 0.35rem 0;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+}
+
+.location-hours {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   5. SECCIÓN PUNTOS DE RECICLAJE Y MAPA
+   ========================================================================== */
+.points-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.badge-status {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  background-color: var(--color-accent-bg);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.nearest-point-header h3 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.nearest-point-header h3 span {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.directions-box {
+  background-color: var(--color-bg-page);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+}
+
+.directions-box h4 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.steps-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.steps-list li {
+  margin-bottom: 0.5rem;
+}
+
+.map-container {
+  margin: 0;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg-surface);
+}
+
+.schematic-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-container figcaption {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg-page);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ==========================================================================
+   6. SECCIÓN SOLICITUDES - REGISTRO Y CONFIRMACIÓN (:target)
+   ========================================================================== */
+.request-form {
+  background-color: var(--color-bg-page);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.75rem;
+  align-items: end;
+}
+
+.form-field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--color-text-main);
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-main);
+}
+
+.form-submit-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-primary-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 2rem;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary-submit:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Banner de confirmación: oculto por defecto y mostrado al presionar "Enviar" */
+.confirmation-banner {
+  display: none;
+  margin-top: 1.25rem;
+  padding: 1rem 1.35rem;
+  background-color: var(--color-accent-bg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.confirmation-banner:target {
+  display: flex;
+}
+
+.confirmation-content {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.confirmation-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.confirmation-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+}
+
+.confirmation-subtext {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.btn-close-banner {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.btn-close-banner:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
